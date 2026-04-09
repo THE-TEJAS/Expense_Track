@@ -1,0 +1,752 @@
+\documentclass[12pt,a4paper]{report}
+\setlength{\headheight}{15pt}
+
+% -----------------------------------------------
+% Packages
+% -----------------------------------------------
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{fancybox}
+\usepackage{amsmath}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{times}
+\usepackage[left=1in,right=1in,top=1in,bottom=0.8in]{geometry}
+\usepackage{url}
+\usepackage{float}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{5\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+       \LARGE\bfseries \space \thechapter. \space
+    \fi
+    \interlinepenalty\@M
+    \LARGE \bfseries #1\par\nobreak
+    \vskip 10\p@
+  }}
+\makeatother
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=black
+}
+
+% ===============================================
+\begin{document}
+% ===============================================
+
+%------------------------------------------------------------------------------
+% COVER PAGE
+%------------------------------------------------------------------------------
+\begin{titlepage}
+\centering
+
+\fbox{
+\begin{minipage}[c][0.95\textheight][c]{0.95\textwidth}
+\centering
+
+{\large\bfseries SCTR's Pune Institute of Computer Technology}\\
+{\normalsize\bfseries Dhankawadi, Pune}\\[0.6cm]
+
+{\large\bfseries AN INTERNSHIP REPORT ON}\\[0.5cm]
+
+\begin{minipage}{0.85\textwidth}
+\centering
+{\large\bfseries Expense Tracker}
+\end{minipage}
+
+\vspace{1cm}
+
+{\normalsize\bfseries SUBMITTED BY}\\
+Name: Tejas Subhash Wakchaure\\
+Class: TE-IT\\
+Roll No: 33186\\[0.8cm]
+
+{\normalsize\bfseries Under the guidance of}\\
+Mr. Sachin D. Shelke\\
+(Department of Information Technology, PICT)\\[0.6cm]
+
+% ── LOGO ───────────────────
+\includegraphics[width=2in]{pict_logo.png}\\[0.6cm]
+
+{\normalsize\bfseries DEPARTMENT OF INFORMATION TECHNOLOGY}\\
+{\normalsize ACADEMIC YEAR 2025--26}
+
+\end{minipage}
+}
+
+\end{titlepage}
+
+%------------------------------------------------------------------------------
+% CERTIFICATE
+%------------------------------------------------------------------------------
+\newpage
+\pagestyle{empty}
+
+\begin{center}
+
+\includegraphics[width=1in]{pict_logo.png}\\[0.3cm]
+
+{\large\bfseries DEPARTMENT OF INFORMATION TECHNOLOGY}\\
+{\large\bfseries SCTR's Pune Institute of Computer Technology}\\
+{\normalsize\bfseries Dhankawadi, Pune, Maharashtra 411043}\\[0.5cm]
+
+{\Large\bfseries CERTIFICATE}\\[0.6cm]
+
+\end{center}
+
+\begin{center}
+This is to certify that the SPPU Curriculum-based internship report entitled
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{center}
+{\normalsize\bfseries ``Expense Tracker''}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{center}
+Submitted by\\[0.2cm]
+\textit{Tejas Subhash Wakchaure}\\
+\textit{Roll No: 33186}
+\end{center}
+
+\vspace{0.4cm}
+
+\noindent
+has satisfactorily completed the curriculum-based internship under the guidance of \\textbf{Mr. Sachin D. Shelke} (Department of Information Technology, PICT) towards the partial fulfillment of Third Year Information Technology Semester VI, Academic Year 2025--26 of Savitribai Phule Pune University.
+
+\vspace{2cm}
+
+\noindent
+\begin{tabular}{|l|l|p{5.5cm}|}
+\hline
+\textbf{Technology} & \textbf{Category} & \textbf{Purpose} \\
+\hline
+Kotlin & Frontend & Core language for Android development \\
+\hline
+Jetpack Compose & Frontend & Declarative UI framework \\
+\hline
+Material3 & Frontend & UI components and styling \\
+\hline
+Navigation Compose & Frontend & Screen navigation and routing \\
+\hline
+Firebase Authentication & Backend/Cloud & Anonymous user identity \\
+\hline
+Cloud Firestore & Database & Real-time data storage \\
+\hline
+Notification Listener & System & Payment detection and quick add \\
+\hline
+Android Studio & Development Tool & IDE and debugging \\
+\hline
+Gradle (Kotlin DSL) & Build Tool & Build and dependency management \\
+\hline
+\end{tabular}
+
+\vspace{1cm}
+
+\noindent
+Place: Pune\\
+Date: \underline{\hspace{3cm}}
+
+%------------------------------------------------------------------------------
+% Acknowledgement
+%------------------------------------------------------------------------------
+\newpage
+\pagestyle{plain}
+
+\begin{center}
+\\section*{Acknowledgement}
+\\addcontentsline{toc}{section}{Acknowledgement}
+
+I would like to express my sincere gratitude and appreciation to all those who provided me with the opportunity to complete this report. Special thanks to my Guide, Mr. Sachin D. Shelke, and Reviewer, Mrs. Rachana A. Karnavat, for their valuable guidance, encouragement, and support throughout the development of this project and in the preparation of this report. I am also thankful for their time spent in reviewing and correcting my work.
+
+I extend my sincere thanks to the faculty members of PICT and Dr. Emmanuel M., Head of the Department of Information Technology, for providing me with the opportunity to complete my internship and present this report, along with all the necessary resources and support.
+\\begin{flushright}
+\begin{tabular}{|l|l|p{5.5cm}|}
+\hline
+\textbf{Technology} & \textbf{Category} & \textbf{Purpose} \\
+\hline
+Kotlin & Frontend & Core language for Android development \\
+\hline
+Jetpack Compose & Frontend & Declarative UI framework \\
+\hline
+Material3 & Frontend & UI components and styling \\
+\hline
+Navigation Compose & Frontend & Screen navigation and routing \\
+\hline
+Firebase Authentication & Backend/Cloud & Anonymous user identity \\
+\hline
+Cloud Firestore & Database & Real-time data storage \\
+\hline
+Notification Listener & System & Payment detection and quick add \\
+\hline
+Android Studio & Development Tool & IDE and debugging \\
+\hline
+Gradle (Kotlin DSL) & Build Tool & Build and dependency management \\
+\hline
+\end{tabular}
+\end{flushright}
+
+%------------------------------------------------------------------------------
+% TABLE OF CONTENTS
+%------------------------------------------------------------------------------
+\newpage
+\thispagestyle{empty}
+\fancyhead{}
+\renewcommand{\headrulewidth}{0pt}
+\addcontentsline{toc}{section}{Contents}
+\tableofcontents
+
+%------------------------------------------------------------------------------
+% CHAPTER 1: INTRODUCTION
+%------------------------------------------------------------------------------
+\newpage
+\pagestyle{fancy}
+\pagenumbering{arabic}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[RO]{\textit{ Expense Tracker}}
+\fancyhead[LO]{\textit{Internship Report}}
+\renewcommand{\footrulewidth}{0.5pt}
+\fancyfoot[RO]{\textit{Dept. of Information Technology}}
+\fancyfoot[LO]{\textit{PICT, Pune}}
+\fancypagestyle{plain}{}
+
+\chapter{\centering{Introduction}}
+\begin{normalsize}
+\noindent
+
+\section{Introduction}
+{\setlength{\baselineskip}{1.0\baselineskip}
+The rapid adoption of mobile apps for daily productivity has increased the need for simple and reliable personal finance tools. Many users still track expenses informally or not at all, which makes it difficult to understand spending patterns, manage lending, and control monthly budgets. Especially for students and young professionals, quick and accurate expense recording is essential for better money management.
+
+To address this need, a mobile application named \textbf{Expense Tracker} is being designed and developed. The system provides a unified interface where users can add daily expenses, track lending and receiving with friends, and view summarized spending over different time periods. The application focuses on reducing friction in data entry while keeping the interface clean and easy to use.
+
+The frontend is built using \textbf{Kotlin with Jetpack Compose}, enabling a modern, reactive, and responsive user interface. Core features include a dashboard for summaries, friend-wise balances, and quick entry dialogs. A \textbf{notification reading module} is implemented to detect payment-related notifications and show a popup reminder so users can add the transaction immediately. The system also provides \textbf{graph-based visual summaries} of expenses, which are currently functional and help users understand trends at a glance.
+
+For persistent storage and real-time synchronization, the backend uses \textbf{Firebase Authentication} (anonymous sign-in) and \textbf{Cloud Firestore} as the database. This ensures that user data is stored securely and can be accessed reliably across sessions. The project is still under active development, but the current working features already provide a strong foundation that matches the intended end product.
+\par
+}
+
+\\section{Motivation}
+{\setlength{\baselineskip}{1.0\baselineskip}
+The motivation behind developing this application comes from the daily difficulty of tracking personal expenses and lending records accurately. Although many people want to manage their spending, they often forget to log transactions or rely on scattered notes, which leads to incomplete or inaccurate records. In lending scenarios, small amounts are frequently missed and disputes arise due to lack of clear tracking.
+
+Another key motivation is to reduce the manual effort of logging payments. By reading payment notifications and showing a popup reminder, the system helps users record transactions immediately while details are fresh. This prevents missed entries and makes tracking more reliable. The inclusion of graph-based summaries further motivates users by giving clear visual feedback about spending patterns and lending status.
+
+This project also serves as practical experience in building a full Android application with modern tools such as Jetpack Compose and Firebase. It provides exposure to real-time data handling, notification services, UI state management, and user-focused feature design.
+\par
+}
+
+\\section{Objectives}
+{\setlength{\baselineskip}{1.0\baselineskip}
+The objectives of this project were defined based on the need to create a practical, fast, and reliable expense-tracking workflow for daily use. These objectives guided the design and development of the system.
+
+\begin{itemize}[leftmargin=1.5cm]
+    \setlength{\itemsep}{4pt}
+    \item \textbf{To develop a mobile expense tracker} that is simple to use and quick to access.
+    \item \textbf{To support expense, lend, and receive entries} so users can manage personal and friend-wise transactions.
+    \item \textbf{To implement a notification reading and popup reminder flow} that enables instant logging after a payment occurs.
+    \item \textbf{To provide graph-based summaries} for visual analysis of spending trends.
+    \item \textbf{To ensure data persistence and synchronization} using Firebase Authentication and Cloud Firestore.
+    \item \textbf{To design a clean and responsive UI} using Jetpack Compose and Material3 components.
+\end{itemize}
+\par
+}
+
+\\section{Scope}
+{\setlength{\baselineskip}{1.0\baselineskip}
+The scope of this project includes development of a complete Android application for expense tracking, covering frontend UI, backend data storage, and notification-based quick entry.
+
+\textbf{In Scope:}
+\begin{itemize}[leftmargin=1.5cm]
+    \setlength{\itemsep}{4pt}
+    \item Dashboard with period-wise totals and recent transactions.
+    \item Friend management with lending/receiving balances.
+    \item Manual entry dialogs for expenses and lending records.
+    \item Notification parsing with popup reminder for quick add.
+    \item Graph-based expense summaries for better visualization.
+    \item Firebase Auth and Firestore integration for persistent storage.
+\end{itemize}
+
+\textbf{Out of Scope (Current Version):}
+\begin{itemize}[leftmargin=1.5cm]
+    \setlength{\itemsep}{4pt}
+    \item Voice-based entry during popup reminders.
+    \item AI-based behavioral analysis of repayment patterns.
+    \item Automated WhatsApp reminders for borrowers.
+    \item Bank/UPI API auto-sync.
+\end{itemize}
+\par
+}\end{normalsize}
+
+%------------------------------------------------------------------------------
+% CHAPTER 2: PROBLEM STATEMENT
+%------------------------------------------------------------------------------
+\chapter{\centering{Problem Statement}}
+\begin{normalsize}
+\noindent
+
+\section{Background}
+{\setlength{\baselineskip}{1.0\baselineskip}
+With the growing use of mobile payment systems and UPI transactions, users make multiple small payments daily. However, most of these transactions are not recorded properly, leading to unclear spending habits and lack of budget awareness. This becomes more problematic when lending money to friends, as informal tracking often results in confusion about who owes what.
+
+Most existing apps focus either on expense tracking or on simple note-based reminders, but they do not offer a smooth and integrated workflow that combines instant entry, lending management, and visual summaries. As a result, users either abandon tracking or rely on manual memory, which reduces accuracy and control over personal finance.
+\par
+}
+
+\\section{Identified Problems}
+{\setlength{\baselineskip}{1.0\baselineskip}
+During analysis of daily expense and lending workflows, the following key challenges were identified:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \setlength{\itemsep}{4pt}
+    \item \textbf{Irregular tracking:} Users often forget to log transactions, leading to incomplete records.
+    \item \textbf{No instant entry flow:} Many apps require manual navigation and typing, which discourages quick logging.
+    \item \textbf{Lending confusion:} Keeping track of who owes money and how much is often done informally, causing disputes.
+    \item \textbf{Limited visualization:} Without graphs, users cannot easily understand spending patterns or monthly trends.
+    \item \textbf{Fragmented tools:} People use separate apps or notes for expenses, reminders, and lending records.
+    \item \textbf{Lack of proactive reminders:} Users are not alerted after payments, so important transactions are missed.
+\end{itemize}
+\par
+}
+
+\\section{Summary}
+{\setlength{\baselineskip}{1.0\baselineskip}
+In summary, the core problem is the lack of a lightweight, unified system that allows users to record expenses immediately after a transaction, track lending with friends, and understand spending patterns visually. Existing solutions are either too manual, too fragmented, or lack proactive reminders.
+
+There is a clear need for a mobile-first platform that combines quick entry, friend-wise lending management, and graph-based summaries in a single workflow. The Expense Tracker addresses this need by integrating notification-based reminders, structured data storage, and visual insights.
+\par
+}\end{normalsize}
+
+%------------------------------------------------------------------------------
+% CHAPTER 3: OBJECTIVES AND SCOPE
+%------------------------------------------------------------------------------
+\chapter{\centering{Objectives and Scope}}
+\begin{normalsize}
+\noindent
+
+\section{Objectives}
+{\setlength{\baselineskip}{1.0\baselineskip}
+The objectives of this project were defined based on the need to create a practical, fast, and reliable expense-tracking workflow for daily use. These objectives guided the design and development of the system.
+
+\begin{itemize}[leftmargin=1.5cm]
+    \setlength{\itemsep}{4pt}
+    \item \textbf{To develop a mobile expense tracker} that is simple to use and quick to access.
+    \item \textbf{To support expense, lend, and receive entries} so users can manage personal and friend-wise transactions.
+    \item \textbf{To implement a notification reading and popup reminder flow} that enables instant logging after a payment occurs.
+    \item \textbf{To provide graph-based summaries} for visual analysis of spending trends.
+    \item \textbf{To ensure data persistence and synchronization} using Firebase Authentication and Cloud Firestore.
+    \item \textbf{To design a clean and responsive UI} using Jetpack Compose and Material3 components.
+\end{itemize}
+\par
+}
+
+\\section{Scope}
+{\setlength{\baselineskip}{1.0\baselineskip}
+The scope of this project includes development of a complete Android application for expense tracking, covering frontend UI, backend data storage, and notification-based quick entry.
+
+\textbf{In Scope:}
+\begin{itemize}[leftmargin=1.5cm]
+    \setlength{\itemsep}{4pt}
+    \item Dashboard with period-wise totals and recent transactions.
+    \item Friend management with lending/receiving balances.
+    \item Manual entry dialogs for expenses and lending records.
+    \item Notification parsing with popup reminder for quick add.
+    \item Graph-based expense summaries for better visualization.
+    \item Firebase Auth and Firestore integration for persistent storage.
+\end{itemize}
+
+\textbf{Out of Scope (Current Version):}
+\begin{itemize}[leftmargin=1.5cm]
+    \setlength{\itemsep}{4pt}
+    \item Voice-based entry during popup reminders.
+    \item AI-based behavioral analysis of repayment patterns.
+    \item Automated WhatsApp reminders for borrowers.
+    \item Bank/UPI API auto-sync.
+\end{itemize}
+\par
+}\end{normalsize}
+
+%------------------------------------------------------------------------------
+% CHAPTER 4: METHODOLOGY
+%------------------------------------------------------------------------------
+\chapter{\centering{Methodological Details}}
+\begin{normalsize}
+\noindent
+
+\section{Development Approach}
+{\setlength{\baselineskip}{1.0\baselineskip}
+The Expense Tracker application was developed using an iterative and module-based approach. Instead of building the full system at once, the project was divided into independent modules such as transaction entry, friend management, notification parsing, graph summaries, and Firebase data handling. Each module was implemented and tested separately before being integrated into the main application.
+
+This approach allowed continuous improvement of UI flow and performance while ensuring that core features like quick entry, balance updates, and cloud persistence worked reliably. The development process was broadly divided into three phases: requirement analysis and design, module-wise implementation, and final integration with testing.
+\par
+}
+
+\\section{Designing and Developing the System}
+{\setlength{\baselineskip}{1.0\baselineskip}
+\textbf{Requirement Analysis:}
+The first step was identifying real-world challenges in tracking expenses and lending. Users need a fast entry flow, clear balance tracking, and a way to visualize spending trends without using multiple apps or notes. These needs defined the core features of the system.
+
+\textbf{Architecture Design:}
+The system follows a two-tier architecture:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \setlength{\itemsep}{3pt}
+    \item \textbf{Frontend Layer (Android App):} Built using Kotlin and Jetpack Compose for a responsive UI.
+    \item \textbf{Backend/Cloud Layer:} Firebase Authentication for identity and Cloud Firestore for storing transactions and friend data.
+\end{itemize}
+
+\textbf{Major Modules:}
+\begin{itemize}[leftmargin=1.5cm]
+    \setlength{\itemsep}{3pt}
+    \item \textbf{Dashboard Module:} Shows totals, recent transactions, and graph summaries.
+    \item \textbf{Friends Module:} Manages friend data, lending balances, and recovery status.
+    \item \textbf{Quick Add Module:} Allows rapid entry, including notification-based popup reminders.
+    \item \textbf{Notification Parsing Module:} Detects payment-related notifications and extracts amount/payee.
+    \item \textbf{Data Repository Module:} Handles Firebase data read/write operations.
+\end{itemize}
+\par
+}
+
+\\section{Core System Features}
+{\setlength{\baselineskip}{1.0\baselineskip}
+The Expense Tracker provides essential features for consistent daily usage and quick expense logging.
+
+\textbf{Key Features:}
+\begin{itemize}[leftmargin=1.5cm]
+    \setlength{\itemsep}{4pt}
+    \item Expense, lend, and receive entry with purpose and timestamps.
+    \item Dashboard totals for selected time periods (day, week, month, year).
+    \item Friend-wise balance tracking with pending and recovery summaries.
+    \item Recent transactions list for quick review.
+    \item Graph-based expense summaries for visual analysis of trends.
+\end{itemize}
+
+These features ensure that users can both record transactions easily and understand their overall spending behavior.
+\par
+}
+
+\\section{Notification Integration and Quick Add}
+{\setlength{\baselineskip}{1.0\baselineskip}
+A key component of the Expense Tracker is its ability to capture transactions immediately after a payment occurs. The system uses a \textbf{Notification Listener Service} to detect payment-related messages (such as UPI, debited, paid, or transfer). Once a relevant notification is detected, a popup reminder is shown so the user can add the transaction instantly.
+
+The popup opens the Quick Add screen with \textbf{pre-filled amount and payee details}, reducing manual effort and improving accuracy. This workflow ensures that transactions are logged at the right time, which significantly improves consistency in expense tracking.
+\par
+}
+
+\\section{Friend Lending Module}
+{\setlength{\baselineskip}{1.0\baselineskip}
+The Friend Lending module helps users track money lent to or received from friends in a structured way. Users can add friends with basic details and associate lending or receiving transactions with them. The system automatically calculates pending balances and recovery progress.
+
+Key highlights include:
+\begin{itemize}[leftmargin=1.5cm]
+    \setlength{\itemsep}{4pt}
+    \item Friend-wise balance summaries showing pending amounts.
+    \item Detailed transaction history for each friend.
+    \item Recovery progress indicator to visualize how much has been repaid.
+    \item Mark Received option to quickly record repayments.
+\end{itemize}
+
+This module reduces confusion in informal lending and provides clarity on who owes what at any given time.
+\par
+}
+
+\\section{Database Design}
+{\setlength{\baselineskip}{1.0\baselineskip}
+The application uses \textbf{Firebase Cloud Firestore}, a NoSQL database, to store user data in a flexible and scalable format. Each user is authenticated (anonymously) and assigned a unique UID. All data is stored under that user�s document to ensure isolation and privacy.
+
+\textbf{Main Stored Data:}
+\begin{itemize}[leftmargin=1.5cm]
+    \setlength{\itemsep}{4pt}
+    \item \textbf{friends:} Stores friend details such as name, phone, and current credit balance.
+    \item \textbf{transactions:} Stores expense, lend, and receive entries with amount, type, purpose, friend mapping, status, paid amount, and timestamp.
+\end{itemize}
+
+This schema supports quick retrieval of transactions, real-time updates across the UI, and accurate calculation of balances and summaries.
+\par
+}
+
+\\section{Deployment}
+{\setlength{\baselineskip}{1.0\baselineskip}
+The Expense Tracker application is deployed in a development environment for testing and demonstration. The build system uses Gradle, and the application runs on Android devices and emulators.
+
+\textbf{Deployment Steps:}
+\begin{itemize}[leftmargin=1.5cm]
+    \setlength{\itemsep}{4pt}
+    \item Configure Firebase services and include \texttt{google-services.json}.
+    \item Run the app using Android Studio with Gradle build tasks.
+    \item Test real-time data sync with Firestore.
+    \item Validate notification listener and quick add popup flow.
+    \item Verify graph rendering and UI responsiveness on multiple devices.
+\end{itemize}
+
+Future deployment can include releasing the app on the Play Store with production-grade authentication and security rules.
+\par
+}\end{normalsize}
+
+%------------------------------------------------------------------------------
+% CHAPTER 5: TOOLS USED
+%------------------------------------------------------------------------------
+\chapter{\centering{Modern Engineering Tools Used}}
+\begin{normalsize}
+\noindent
+
+{\setlength{\baselineskip}{1.0\baselineskip}
+The development of the Expense Tracker application involved the use of modern Android technologies selected based on performance, scalability, and ease of development. Each tool was chosen to efficiently handle specific functionalities such as reactive UI rendering, real-time data storage, notification handling, and smooth navigation across screens.
+\par
+}
+
+\section{Frontend Technologies}
+
+\subsection{Kotlin + Jetpack Compose}
+{\setlength{\baselineskip}{0.95\baselineskip}
+Kotlin was used as the primary programming language, and Jetpack Compose was used for building the UI. Compose�s declarative approach enabled clean and modular screen design, including the dashboard, friends list, and quick add screens. UI state is managed reactively, which makes updates smooth and consistent when data changes.
+\par
+}
+
+\subsection{Material3 Components}
+{\setlength{\baselineskip}{0.95\baselineskip}
+Material3 was used to provide consistent and modern UI styling. Components such as cards, dialogs, chips, buttons, and navigation bars were implemented using Material3, ensuring a clean, familiar, and responsive interface across the entire application.
+\par
+}
+
+\subsection{Navigation Compose}
+{\setlength{\baselineskip}{0.95\baselineskip}
+Navigation Compose was used to manage navigation between the main screens such as Dashboard, Friends, Friend Details, and Settings. It provides a structured routing system and enables smooth transitions while keeping UI logic modular and maintainable.
+\par
+}
+
+\section{Backend / Cloud Technologies}
+
+\subsection{Firebase Authentication}
+{\setlength{\baselineskip}{0.95\baselineskip}
+Firebase Authentication (anonymous sign-in) was used to create a unique identity for each user without requiring manual registration. This ensures secure separation of user data while keeping onboarding friction extremely low.
+\par
+}
+
+\subsection{Cloud Firestore}
+{\setlength{\baselineskip}{0.95\baselineskip}
+Cloud Firestore was used as the primary database for the application. It stores friends and transactions in a structured but flexible NoSQL format. Firestore�s real-time listeners allow the UI to update instantly whenever data changes, which is essential for accurate balances and live summaries.
+\par
+}
+
+\section{System / OS Features}
+
+\subsection{Notification Listener Service}
+{\setlength{\baselineskip}{0.95\baselineskip}
+The Notification Listener Service was used to detect payment-related notifications such as UPI debits, transfers, or successful payments. This enables the app to trigger the quick add popup with pre-filled details, making transaction logging fast and accurate.
+\par
+}
+
+\section{Development Tools}
+
+\subsection{Android Studio \& Gradle}
+{\setlength{\baselineskip}{0.95\baselineskip}
+Android Studio was used as the primary IDE for development, debugging, and testing. Gradle (Kotlin DSL) handled dependency management, build configuration, and app compilation. Together, they provided a stable environment for rapid iteration.
+\par
+}
+\\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|l|p{5.5cm}|}
+\hline
+\textbf{Technology} & \textbf{Category} & \textbf{Purpose} \\
+\hline
+Kotlin & Frontend & Core language for Android development \\
+\hline
+Jetpack Compose & Frontend & Declarative UI framework \\
+\hline
+Material3 & Frontend & UI components and styling \\
+\hline
+Navigation Compose & Frontend & Screen navigation and routing \\
+\hline
+Firebase Authentication & Backend/Cloud & Anonymous user identity \\
+\hline
+Cloud Firestore & Database & Real-time data storage \\
+\hline
+Notification Listener & System & Payment detection and quick add \\
+\hline
+Android Studio & Development Tool & IDE and debugging \\
+\hline
+Gradle (Kotlin DSL) & Build Tool & Build and dependency management \\
+\hline
+\end{tabular}
+\caption{Technology Stack for the Expense Tracker Application}
+\label{tab:technologies}
+\end{table}
+
+\end{normalsize}
+
+%------------------------------------------------------------------------------
+% CHAPTER 6: ACHIEVEMENTS
+%------------------------------------------------------------------------------
+\chapter{\centering{Achievements}}
+\begin{normalsize}
+\noindent
+
+{\setlength{\baselineskip}{1.0\baselineskip}
+The following achievements were accomplished during the development of this project:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \setlength{\itemsep}{5pt}
+    \item \textbf{Complete Mobile Application Development:} Successfully built a fully functional expense tracking application with modern Android components.
+    \item \textbf{Notification-Based Quick Entry:} Implemented a working notification listener with popup reminders and pre-filled Quick Add flow.
+    \item \textbf{Graph-Based Summaries:} Developed graph visualizations to analyze expense trends clearly.
+    \item \textbf{Friend Lending Management:} Added friend-wise balance tracking with recovery progress and settlement updates.
+    \item \textbf{Cloud Data Persistence:} Integrated Firebase Authentication and Firestore for secure, real-time storage.
+    \item \textbf{Responsive UI:} Designed a clean and responsive interface using Jetpack Compose and Material3.
+\end{itemize}
+\par
+}
+
+\end{normalsize}
+\\chapter{\\centering{Outcome / Results of Internship Work}}
+\begin{normalsize}
+\noindent
+
+{\setlength{\baselineskip}{1.0\baselineskip}
+The project resulted in the successful design and development of an interactive problem-solving platform called LeetBoard. The system integrates drawing, coding, and problem exploration into a single application, providing a seamless environment for users to practice and visualize coding problems effectively.
+
+The platform achieves all the objectives defined at the beginning of the project. Users can search and load problems from LeetCode, visualize their solutions using the canvas through diagrams and sketches, and manage multiple code snippets along with their time complexity. The system also allows users to save and reload their complete workspace, including drawings, code, and problem details, using a backend built with Node.js, Express.js, and MongoDB.
+
+The application provides a smooth and user-friendly experience with features such as zooming, panning, undo/redo functionality, image handling, and dark mode. These features enhance usability and make the platform suitable for real-world problem-solving scenarios.
+
+The following screenshots demonstrate the key features and interfaces of the implemented system.
+\par
+}
+
+\vspace{0.5cm}
+
+% -----------------------------------------------
+% HOW TO ADD SCREENSHOTS:
+% Place image files in the same folder as this .tex file.
+% -----------------------------------------------
+
+\noindent\textbf{Screenshot 1: Dashboard Overview}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{drawing.png}
+  \caption{Dashboard Overview}
+  \label{fig:login}
+\end{figure}
+
+\vspace{4cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\noindent\textbf{Screenshot 2: Friends List}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{leetcode_pannel.png}
+  \caption{Friends List}
+  \label{fig:dashboard}
+\end{figure}
+
+\vspace{4cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\noindent\textbf{Screenshot 3: Quick Add Entry}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{codeinput.png}
+  \caption{Quick Add Entry}
+  \label{fig:edit}
+\end{figure}
+
+\vspace{4cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\noindent\textbf{Screenshot 4: Expense Graph Summary}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{mongodb.png}
+  \caption{Expense Graph Summary}
+  \label{fig:ai}
+\end{figure}
+
+\chapter{\centering{Conclusion and Future Scope}}
+
+\section{Conclusion}
+{\setlength{\baselineskip}{1.0\baselineskip}
+The Expense Tracker application provides a practical solution to the everyday problem of recording expenses and managing lending between friends. By combining manual entry, friend-wise balance tracking, notification-based quick entry, and graph-based summaries, the system helps users maintain accurate and organized financial records with minimal effort. The use of Jetpack Compose and Firebase ensures that the app is modern, responsive, and reliable.
+\par
+}
+
+\section{Future Scope}
+{\setlength{\baselineskip}{1.0\baselineskip}
+Future enhancements can make the platform even more powerful and intelligent.
+
+\begin{itemize}[leftmargin=1cm]
+    \setlength{\itemsep}{4pt}
+    \item \textbf{Voice-Based Entry:} Enable voice input during popup reminders so transactions can be logged without manual typing.
+    \item \textbf{AI-Based Repayment Insights:} Analyze repayment behavior to indicate whether a person regularly repays on time and suggest risk status.
+    \item \textbf{WhatsApp Reminder Integration:} Automatically send reminder messages to lenders or borrowers to reduce pending dues.
+    \item \textbf{Advanced Analytics:} Add more detailed charts and category-wise breakdowns for deeper spending insights.
+    \item \textbf{Smart Suggestions:} Recommend saving strategies or alerts based on spending trends.
+\end{itemize}
+
+These enhancements will transform the platform into a more comprehensive and scalable solution for personal finance management.
+\par
+}
+\\newpage
+
+\begin {thebibliography}{9}
+
+\bibitem{firebaseauth}
+Firebase. ``Firebase Authentication.''
+Used for anonymous user identity and secure access control.
+\textit{Link:} https://firebase.google.com/products/auth
+
+\bibitem{firestore}
+Firebase. ``Cloud Firestore.''
+NoSQL database used to store transactions and friend data.
+\textit{Link:} https://firebase.google.com/products/firestore
+
+\bibitem{compose}
+Android Developers. ``Jetpack Compose.''
+UI toolkit used for building the app interface.
+\textit{Link:} https://developer.android.com/jetpack/compose
+
+\bibitem{notificationlistener}
+Android Developers. ``Notification Listener Service.''
+Used for detecting payment notifications and triggering quick add.
+\textit{Link:} https://developer.android.com/reference/android/service/notification/NotificationListenerService
+
+\end{thebibliography}
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
